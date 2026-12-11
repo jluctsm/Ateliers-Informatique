@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-06T18:10:35.636Z",
+  "students": [
+    {
+      "id": "adf356db-3819-4d35-9575-40dcee325fd0",
+      "name": "Bruno"
+    },
+    {
+      "id": "fabaddb4-5616-46fc-b3e5-c0a8f41184b7",
+      "name": "Daniel"
+    },
+    {
+      "id": "f81aea22-4916-4570-beb0-b433d259ede4",
+      "name": "Philippe"
+    },
+    {
+      "id": "1bfa7935-276e-4022-8fc1-1b102b0542c9",
+      "name": "Geneviève"
+    },
+    {
+      "id": "2752e36f-1a53-4265-b074-cef359b9fbcd",
+      "name": "Annie"
+    },
+    {
+      "id": "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad",
+      "name": "Corine"
+    },
+    {
+      "id": "9c33fb77-5294-428c-bef4-31d3400b2bea",
+      "name": "Françoise"
+    },
+    {
+      "id": "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d",
+      "name": "Catherine"
+    },
+    {
+      "id": "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc",
+      "name": "Elisabeth"
+    },
+    {
+      "id": "2402452e-0922-40d8-80e0-32d31cb1844a",
+      "name": "Isabelle"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "afa4eb15-fd73-46c7-a753-e1bf551776b2",
+      "date": "2026-09-14",
+      "topic": "Rentrée atelier",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "absent",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "absent",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "absent",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "absent",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    },
+    {
+      "id": "bcfaaf11-f43b-4ef2-95e4-4077d48b75c0",
+      "date": "2026-09-21",
+      "topic": "Sauvegardes",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "absent",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "present",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "absent",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "absent",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    },
+    {
+      "id": "95b060b8-54ba-46c0-be9a-dd096f2bebfb",
+      "date": "2026-09-28",
+      "topic": "Sécurité",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "absent",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "present",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "absent"
+      }
+    },
+    {
+      "id": "a65a49dc-0ccc-427d-886b-d591847d5d5e",
+      "date": "2026-10-05",
+      "topic": "Smartphones",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "present",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "present",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "present",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "present",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    },
+    {
+      "id": "38694700-1bfc-41f3-af9d-e77a13a05f97",
+      "date": "2026-10-12",
+      "topic": "Dossiers et arborescence",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "absent",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "present",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "absent",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "absent",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "present",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    },
+    {
+      "id": "6380db85-e44b-4103-a5ec-f113e442251b",
+      "date": "2026-11-02",
+      "topic": "Dossiers et arborescence / 2",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "present",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "present",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "absent",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    },
+    {
+      "id": "5ba893c4-1488-4289-a08b-352785c30ee9",
+      "date": "2026-11-09",
+      "topic": "Smartphone bis + acces cloud",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "absent",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "present",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "absent"
+      }
+    },
+    {
+      "id": "3906e2dc-a13e-4141-bd11-660d81a3bba4",
+      "date": "2026-11-16",
+      "topic": "Partage de connexion",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "present",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "present",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "absent",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "present",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "absent"
+      }
+    },
+    {
+      "id": "1c674725-9561-4a82-920a-094c4bfd1508",
+      "date": "2026-11-23",
+      "topic": "Suite partage connexion + gestion mails",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "absent",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "absent",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "present",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "absent"
+      }
+    },
+    {
+      "id": "d81e02d9-1435-402f-bd09-e8960308ba47",
+      "date": "2026-11-30",
+      "topic": "OpenOffice writer",
+      "attendance": {
+        "2752e36f-1a53-4265-b074-cef359b9fbcd": "absent",
+        "adf356db-3819-4d35-9575-40dcee325fd0": "present",
+        "6a1b726b-c04d-43a3-b667-7d1d5bd9ac0d": "present",
+        "dcb1743d-58eb-40ad-bdd6-ef8cb9ad62ad": "present",
+        "fabaddb4-5616-46fc-b3e5-c0a8f41184b7": "absent",
+        "001fd0d7-fb87-445d-a7ba-8d7d5f7ddcdc": "absent",
+        "9c33fb77-5294-428c-bef4-31d3400b2bea": "absent",
+        "1bfa7935-276e-4022-8fc1-1b102b0542c9": "present",
+        "2402452e-0922-40d8-80e0-32d31cb1844a": "absent",
+        "f81aea22-4916-4570-beb0-b433d259ede4": "present"
+      }
+    }
+  ]
+}

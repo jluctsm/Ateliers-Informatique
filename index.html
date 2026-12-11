@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>Ateliers — suivi des présences</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil"><span class="brand-mark">A</span><span>Ateliers <small>Suivi des présences</small></span></a>
+    <nav><button class="nav-link active" data-view="sessions">Séances</button><button class="nav-link" data-view="stats">Statistiques</button><button class="nav-link" data-view="students">Participants</button></nav>
+    <div class="top-actions"><button class="icon-button" id="exportBtn" title="Exporter une sauvegarde" aria-label="Exporter une sauvegarde">⇩</button><button class="icon-button" id="importBtn" title="Importer une sauvegarde" aria-label="Importer une sauvegarde">⇧</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  </header>
+  <main>
+    <section class="view active" id="sessionsView">
+      <div class="page-heading"><div><p class="eyebrow">VOTRE GROUPE</p><h1>Suivi des ateliers informatiques</h1><p class="subtitle">Enregistrez les séances et suivez la participation de vos participants.</p></div><button class="primary" id="newSessionBtn">＋ Nouvelle séance</button></div>
+      <div class="summary-grid" id="summaryCards"></div>
+      <div class="section-heading"><div><h2>Historique des séances</h2><p>Retrouvez et modifiez les ateliers enregistrés.</p></div><label class="search"><span>⌕</span><input id="sessionSearch" placeholder="Rechercher un sujet…"></label></div>
+      <div id="sessionsList" class="session-list"></div>
+      <div id="emptySessions" class="empty-state" hidden><span class="empty-icon">✳</span><h3>Pas encore de séance</h3><p>Créez votre première séance pour commencer le suivi.</p><button class="primary" id="emptyNewBtn">Créer une séance</button></div>
+    </section>
+    <section class="view" id="statsView">
+      <div class="page-heading"><div><p class="eyebrow">VUE D’ENSEMBLE</p><h1>Statistiques</h1><p class="subtitle">Comparez les présences et absences selon la période choisie.</p></div><div class="period-select"><label for="periodType">Regrouper</label><select id="periodType"><option value="week">Par semaine</option><option value="month">Par mois</option><option value="year">Par année</option></select><label for="periodScope">Afficher</label><select id="periodScope"><option value="">Toutes les périodes</option></select><button class="secondary" id="printStats">⎙ Imprimer</button></div><p class="print-scope" id="printScopeLabel"></p></div>
+      <div id="statsContent"></div>
+    </section>
+    <section class="view" id="studentsView">
+      <div class="page-heading"><div><p class="eyebrow">VOTRE GROUPE</p><h1>Participants</h1><p class="subtitle">Gérez la liste utilisée pour pointer chaque séance.</p></div></div>
+      <div class="roster-layout"><div class="panel roster-form"><h2>Ajouter un participant</h2><p>Son nom sera proposé à chaque nouvelle séance.</p><form id="studentForm"><label for="studentName">Nom et prénom</label><div class="input-row"><input id="studentName" required maxlength="80" placeholder="Ex. Camille Martin"><button class="primary">Ajouter</button></div></form><div class="note">Les données restent enregistrées dans ce navigateur. Pensez à exporter une sauvegarde.</div></div><div class="panel"><div class="roster-title"><div><h2>Liste des participants</h2><p id="studentCount"></p></div><button class="text-button" id="sortStudents">Trier A–Z</button></div><div id="studentList" class="student-list"></div><div id="emptyStudents" class="empty-inline" hidden>Aucun participant pour le moment.</div></div></div>
+    </section>
+  </main>
+  <dialog id="sessionDialog"><form id="sessionForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">SUIVI DE SÉANCE</p><h2 id="dialogTitle">Nouvelle séance</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Fermer">×</button></div><input id="sessionId" type="hidden"><div class="form-grid"><label>Date<input id="sessionDate" type="date" required></label><label class="wide">Sujet de l’atelier<input id="sessionTopic" required maxlength="120" placeholder="Ex. Découvrir la messagerie"></label></div><div class="attendance-heading"><div><h3>Participation</h3><p>Indiquez le statut de chaque participant.</p></div><div class="bulk-actions"><button type="button" class="text-button" id="allPresent">Tous présents</button><button type="button" class="text-button" id="allAbsent">Tous absents</button></div></div><div id="attendanceList" class="attendance-list"></div><div id="noRosterHint" class="hint" hidden>Ajoutez d’abord des participants dans l’onglet « Participants ».</div><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Annuler</button><button class="primary" id="saveSession">Enregistrer la séance</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
