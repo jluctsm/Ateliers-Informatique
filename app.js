@@ -1,10 +1,13 @@
 (() => {
   const KEY = 'confluences-attendance-v1';
+  const CODE_KEY = 'confluences-attendance-code-v1';
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const today = () => new Date().toISOString().slice(0,10);
   let data = loadData();
   let toastTimer;
+  let codeMode = 'verify';
+  let pendingProtectedAction = null;
 
   function loadData() {
     try {
@@ -18,6 +21,51 @@
   function parseDate(s) { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d,12); }
   function fmtDate(s, opts={weekday:'long',day:'numeric',month:'long',year:'numeric'}) { return new Intl.DateTimeFormat('fr-FR',opts).format(parseDate(s)); }
   function notify(message) { const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300); }
+  async function hashCode(code) {
+    if (!crypto.subtle) throw new Error('Votre navigateur ne prend pas en charge la protection par code.');
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+    return [...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');
+  }
+  function hasPersonalCode() { return Boolean(localStorage.getItem(CODE_KEY)); }
+  function openCodeDialog(mode, action=null) {
+    codeMode=mode;pendingProtectedAction=action;
+    $('#codeDialogTitle').textContent=mode==='verify'?'Entrer le code personnel':mode==='change'?'Changer le code personnel':'Configurer le code personnel';
+    $('#codeInputLabel').firstChild.textContent=mode==='change'?'Nouveau code':'Code personnel';
+    $('#currentCodeField').hidden=mode!=='change';$('#confirmCodeField').hidden=mode==='verify';
+    $('#codeHint').textContent=mode==='verify'?'Entrez votre code personnel pour continuer.':mode==='change'?'Entrez le code actuel puis choisissez un nouveau code de 4 à 6 chiffres.':'Choisissez un code personnel de 4 à 6 chiffres.';
+    $('#codeInput').autocomplete=mode==='verify'?'current-password':'new-password';
+    $('#currentCodeInput').value='';$('#codeInput').value='';$('#confirmCodeInput').value='';
+    $('#codeDialog').showModal();(mode==='change'?$('#currentCodeInput'):$('#codeInput')).focus();
+  }
+  function requestProtectedAction(action) {
+    openCodeDialog(hasPersonalCode()?'verify':'setup',action);
+  }
+  function finishCodeDialog() {
+    const action=pendingProtectedAction;pendingProtectedAction=null;$('#codeDialog').close();if(action)action();
+  }
+  function closeCodeDialog() {
+    pendingProtectedAction=null;$('#codeDialog').close();
+  }
+  $('#codeSettingsBtn').onclick=()=>openCodeDialog(hasPersonalCode()?'change':'setup');
+  $('#closeCodeDialog').onclick=closeCodeDialog;
+  $('#cancelCodeDialog').onclick=closeCodeDialog;
+  $('#codeDialog').addEventListener('cancel',e=>{e.preventDefault();closeCodeDialog();});
+  $('#codeForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const code=$('#codeInput').value.trim(),confirm=$('#confirmCodeInput').value.trim(),current=$('#currentCodeInput').value.trim();
+    if(!/^\d{4,6}$/.test(code)){notify('Le code doit contenir 4 à 6 chiffres.');return;}
+    try {
+      const stored=localStorage.getItem(CODE_KEY);
+      if(codeMode==='verify'){
+        if(!stored||await hashCode(code)!==stored){notify('Code personnel incorrect.');$('#codeInput').select();return;}
+      }else{
+        if(codeMode==='change'&&(!/^\d{4,6}$/.test(current)||await hashCode(current)!==stored)){notify('Code actuel incorrect.');$('#currentCodeInput').select();return;}
+        if(code!==confirm){notify('Les deux codes ne correspondent pas.');$('#confirmCodeInput').select();return;}
+        localStorage.setItem(CODE_KEY,await hashCode(code));
+      }
+      finishCodeDialog();notify(codeMode==='verify'?'Code personnel confirmé.':'Code personnel enregistré.');
+    }catch(error){notify(error instanceof Error?error.message:'Impossible d’enregistrer le code personnel.');}
+  });
   function nav(view) { $$('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$$('.view').forEach(v=>v.classList.toggle('active',v.id===view+'View'));if(view==='stats')renderStats(); }
   $$('.nav-link').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.view)));
 
@@ -59,6 +107,10 @@
   }
   function wireAttendance() { $$('.attendance-row').forEach(row=>$$('[data-status]',row).forEach(btn=>btn.onclick=()=>{$$('[data-status]',row).forEach(x=>x.className='');btn.className=`selected ${btn.dataset.status}`;})); }
   function openSession(id=null) {
+    if(id)return openSessionDialog(id);
+    requestProtectedAction(()=>openSessionDialog());
+  }
+  function openSessionDialog(id=null) {
     const s=id?data.sessions.find(x=>x.id===id):null;
     $('#sessionId').value=s?.id||'';$('#dialogTitle').textContent=s?'Modifier la séance':'Nouvelle séance';$('#saveSession').textContent=s?'Enregistrer les modifications':'Enregistrer la séance';$('#sessionDate').value=s?.date||today();$('#sessionTopic').value=s?.topic||'';
     $('#attendanceList').innerHTML=attendanceMarkup(s?.attendance||{});$('#attendanceList').hidden=!data.students.length;$('#noRosterHint').hidden=data.students.length>0;
@@ -68,7 +120,7 @@
   $('#allPresent').onclick=()=>setAll('present');$('#allAbsent').onclick=()=>setAll('absent');
   function setAll(status){$$('.attendance-row').forEach(row=>{const b=$(`[data-status="${status}"]`,row);$$('[data-status]',row).forEach(x=>x.className='');b.className=`selected ${status}`;});}
   $('#sessionForm').addEventListener('submit',e=>{e.preventDefault();const attendance={};$$('.attendance-row').forEach(row=>attendance[row.dataset.row]=$('.selected',row)?.dataset.status||'present');const id=$('#sessionId').value;const session={id:id||crypto.randomUUID(),date:$('#sessionDate').value,topic:$('#sessionTopic').value.trim(),attendance};if(id)data.sessions=data.sessions.map(x=>x.id===id?session:x);else data.sessions.push(session);persist();$('#sessionDialog').close();renderHome();renderStats();notify(id?'Séance mise à jour.':'Séance enregistrée.');});
-  function deleteSession(id){const s=data.sessions.find(x=>x.id===id);if(!s||!confirm(`Supprimer la séance « ${s.topic} » du ${fmtDate(s.date,{day:'numeric',month:'long',year:'numeric'})} ?`))return;data.sessions=data.sessions.filter(x=>x.id!==id);persist();renderHome();renderStats();notify('Séance supprimée.');}
+  function deleteSession(id){const s=data.sessions.find(x=>x.id===id);if(!s)return;requestProtectedAction(()=>{if(!confirm(`Supprimer la séance « ${s.topic} » du ${fmtDate(s.date,{day:'numeric',month:'long',year:'numeric'})} ?`))return;data.sessions=data.sessions.filter(x=>x.id!==id);persist();renderHome();renderStats();notify('Séance supprimée.');});}
   function isoWeek(date) {const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));return {year:d.getUTCFullYear(),week:Math.ceil((((d-yearStart)/86400000)+1)/7)};}
   function periodKey(date,type){if(type==='year')return `${date.getFullYear()}`;if(type==='month')return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}`;const w=isoWeek(date);return `${w.year}-S${String(w.week).padStart(2,'0')}`;}
   function periodLabel(key,type){if(type==='year')return key;if(type==='month'){const [y,m]=key.split('-').map(Number);return new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(new Date(y,m-1,15));}const [y,w]=key.split('-S').map(Number);const jan4=new Date(y,0,4);const monday=new Date(y,0,4-((jan4.getDay()+6)%7)+(w-1)*7);return `Sem. ${w} · ${new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'}).format(monday)}`;}
